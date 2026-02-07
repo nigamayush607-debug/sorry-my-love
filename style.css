@@ -1,0 +1,153 @@
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb3ba 0%, #e6e6fa 100%); /* Soft pink to lavender gradient */
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Headings */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    text-align: center;
+    color: #d4a574; /* Soft warm color */
+    margin-bottom: 1rem;
+}
+
+/* Paragraphs */
+p {
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    padding: 2rem;
+    z-index: 10;
+    position: relative;
+}
+
+/* Buttons */
+button, .next-button {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 2px solid #e6e6fa;
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: #333;
+}
+
+button:hover, .next-button:hover {
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(1.05);
+}
+
+/* Fade-in Animation */
+.fade-in {
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Hearts */
+.hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+.floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating-heart:nth-child(2) { left: 30%; animation-delay: 1s; }
+.floating-heart:nth-child(3) { left: 50%; animation-delay: 2s; }
+.floating-heart:nth-child(4) { left: 70%; animation-delay: 3s; }
+.floating-heart:nth-child(5) { left: 90%; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Floating Flowers (for Page 3) */
+.flowers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-flower {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    animation: floatFlower 8s linear infinite;
+    opacity: 0.6;
+}
+
+.floating-flower:nth-child(1) { left: 20%; animation-delay: 0s; }
+.floating-flower:nth-child(2) { left: 50%; animation-delay: 2s; }
+.floating-flower:nth-child(3) { left: 80%; animation-delay: 4s; }
+
+@keyframes floatFlower {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+
+/* Confetti Styles (for burst) */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffb3ba;
+    animation: confettiFall 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    p { font-size: 1rem; padding: 1rem; }
+    .container { padding: 1rem; }
+    button, .next-button { padding: 0.5rem 1rem; font-size: 0.9rem; }
+}
